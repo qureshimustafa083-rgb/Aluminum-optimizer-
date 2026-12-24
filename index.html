@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mustafa Aluminum Optimizer</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b5fd1">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mustafa Optimizer">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--tx:#1b1f24;--mu:#5d6773;--ac:#0b5fd1;--bd:#d6dce3;--wa:#b54708;--hd:#e8edf3;--ok:#1a7f37;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1217;--card:#171d25;--tx:#e8ecf1;--mu:#9aa6b4;--ac:#5b9dff;--bd:#2b3440;--wa:#f0a35e;--hd:#212934;--ok:#4cc26e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1217;--card:#171d25;--tx:#e8ecf1;--mu:#9aa6b4;--ac:#5b9dff;--bd:#2b3440;--wa:#f0a35e;--hd:#212934;--ok:#4cc26e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:12px}
+header{background:var(--ac);color:#fff;border-radius:10px;padding:12px 14px;margin-bottom:12px}
+header h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:13px;opacity:.9}
+h2{font-size:16px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:12px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th,td{padding:5px 6px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}th{background:var(--hd);font-size:13px}
+input,select,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:7px 8px}
+input.n{width:84px}input.t{width:150px}button{cursor:pointer}button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+.g{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.g label{display:flex;flex-direction:column;font-size:13px;color:var(--mu);gap:3px}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.st div{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px}.st b{display:block;font-size:22px}.st span{font-size:12px;color:var(--mu)}
+.warn{color:var(--wa);font-weight:600}.mu{color:var(--mu);font-size:13px}.ok{color:var(--ok);font-weight:600}
+.bars{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.bar{border:1px solid var(--bd);border-radius:8px;padding:8px;background:var(--bg)}.bar h4{margin:0 0 4px;font-size:14px}.bar div{font-size:13px}
+@media print{button,details,.np,input.t{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>🪟 Mustafa Aluminum Optimizer</h1><p>Sliding window calculator · 1 inch = 8 soot · Section-wise bar cutting plan</p></header>
+
+<div class="card np"><h2>Project</h2>
+<div class="g">
+<label>Project / Site<input class="t" id="pn" placeholder="Naam" oninput="S.pn=this.value;calc()"></label>
+<label>Customer<input class="t" id="cn" placeholder="Customer" oninput="S.cn=this.value;calc()"></label>
+<button class="p" onclick="saveP()">💾 Save</button>
+<label>Saved projects<select id="sp"></select></label>
+<button onclick="loadP()">Open</button><button onclick="delP()">Delete</button>
+</div></div>
+
+<div class="card"><h2>Windows</h2>
+<p class="mu">Size aise likhein: <b>47.3</b> = 47 inch 3 soot, <b>45.5</b> = 45 inch 5 soot, <b>60</b> = 60 inch. Soot sirf 0 se 7 tak.</p>
+<div class="wrap"><table><thead><tr><th>#</th><th>Type</th><th>Width</th><th>Height</th><th>Qty</th><th>Jali pallay</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<p><button class="p" onclick="S.rows.push({t:'4box',w:'',h:'',q:1,j:false});rR();calc()">+ Aur window</button></p></div>
+
+<div id="out"></div>
+
+<div class="card np"><details><summary><b>⚙️ Settings</b></summary>
+<div class="g" style="margin-top:8px">
+<label>Saw blade loss (soot per cut)<input class="n" id="kf" type="number" min="0" oninput="S.kf=+this.value;calc()"></label>
+<label>Aadha soot (divide by 2) round<select id="rd" onchange="S.rd=this.value;calc()"><option value="up">Upar (zyada)</option><option value="down">Neeche (kam)</option></select></label>
+<label>Normal bar lengths (feet)<input class="t" id="s1" oninput="S.s1=this.value;calc()"></label>
+<label>Color box chokat bar (feet)<input class="t" id="s2" oninput="S.s2=this.value;calc()"></label>
+<label>Purchase rule<select id="md" onchange="S.mode=this.value;calc()"><option value="std">Company rule: standard bars + sirf ek akela tukra</option><option value="any">Koi bhi poore feet (kai tukde)</option></select></label>
+<label>Sabse chhota piece (feet)<input class="n" id="mn" type="number" min="1" oninput="S.mn=+this.value;calc()"></label>
+<label>Normal: na milne wali lengths (feet)<input class="t" id="n1" oninput="S.ns1=this.value;calc()"></label>
+<label>Color chokat: na milne wali lengths<input class="t" id="n2" oninput="S.ns2=this.value;calc()"></label>
+</div><p class="mu">Color box chokat (DC30E, DC26E, M30E, M26E) color bar lengths use karte hain, baqi sab sections normal. "Na milne wali lengths" aur "sabse chhota piece" us ek akele tukre par lagti hain.</p></details></div>
+</main>
+<script>
+const G4=[['M23','H',2],['M28','H',2],['M24','W',4]];
+const TY={
+'4box':{n:'4 Inch Box',j:1,ch:[['DC30B','H',2],['DC30B','W',1],['DC26B','W',1]],a:0,g:G4,gh:14,gw:48,jh:14},
+'3box':{n:'3 Inch Box',j:0,ch:[['M30','H',2],['M30','W',1],['M26','W',1]],a:0,g:G4,gh:14,gw:48},
+'eco':{n:'Economy',j:1,ch:[['EF30','H',2],['EF27','W',1],['EF26','W',1]],a:0,g:[['EF22','H',2],['EF28','H',2],['EF25','W',2],['EF24','W',2]],gh:8,gw:24,jh:0},
+'4col':{n:'4 Inch Color Box',j:1,ch:[['DC30E','H',2],['DC30E','W',1],['DC26E','W',1]],a:24,g:G4,gh:14,gw:48,jh:14},
+'3col':{n:'3 Inch Color Box',j:0,ch:[['M30E','H',2],['M30E','W',1],['M26E','W',1]],a:24,g:G4,gh:14,gw:48}};
+const COL=['DC30E','DC26E','M30E','M26E'];
+let S={pn:'',cn:'',kf:0,mode:'std',mn:2,ns1:'17',ns2:'16,18',rd:'up',s1:'14,16,18',s2:'15,17,19',rows:[{t:'4box',w:'60',h:'48',q:1,j:true}]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function P(s){const m=String(s).trim().match(/^(\d+)(?:\.(\d))?$/);if(!m)return NaN;const so=m[2]?+m[2]:0;return so>7?NaN:(+m[1])*8+so}
+const fm=s=>Math.floor(s/8)+' inch'+(s%8?' '+(s%8)+' soot':'');
+let approx=false;
+function half(x){if(x%2)approx=true;return S.rd==='up'?Math.ceil(x/2):Math.floor(x/2)}
+function stocks(str){return str.split(',').map(x=>Math.round(parseFloat(x)*96)).filter(x=>x>0).sort((a,b)=>a-b)}
+function rR(){
+$('#rows').innerHTML=S.rows.map((r,i)=>`<tr><td>${i+1}</td>
+<td><select onchange="S.rows[${i}].t=this.value;rR();calc()">${Object.keys(TY).map(k=>`<option value="${k}"${k==r.t?' selected':''}>${TY[k].n}</option>`).join('')}</select></td>
+<td><input class="n" inputmode="decimal" value="${esc(r.w)}" placeholder="60" oninput="S.rows[${i}].w=this.value;calc()"></td>
+<td><input class="n" inputmode="decimal" value="${esc(r.h)}" placeholder="48" oninput="S.rows[${i}].h=this.value;calc()"></td>
+<td><input class="n" type="number" min="1" value="${r.q}" style="width:64px" oninput="S.rows[${i}].q=+this.value;calc()"></td>
+<td>${TY[r.t].j?`<select onchange="S.rows[${i}].j=this.value==='1';calc()"><option value="0">No</option><option value="1"${r.j?' selected':''}>Yes</option></select>`:'<span class="mu">nahi hota</span>'}</td>
+<td><button onclick="S.rows.splice(${i},1);rR();calc()">🗑</button></td></tr>`).join('');
+}
+function fillPlan(M,cap,K){
+const ty=[...M.entries()].filter(e=>e[1].length),r=new Int32Array(cap+1).fill(-1),u=new Int32Array(cap+1);r[0]=-2;
+ty.forEach(([l,a],i)=>{const w=l+K;u.fill(0);for(let s=w;s<=cap;s++)if(r[s]===-1&&r[s-w]!==-1&&u[s-w]<a.length){r[s]=i;u[s]=u[s-w]+1}});
+let s=cap;while(r[s]===-1)s--;
+const sum=s,tk=[];while(s>0){const l=ty[r[s]][0];tk.push(l);s-=l+K}
+return {sum,tk}}
+function pack2(ps,std,K,ns,mn){
+const mx=std[std.length-1],need=it=>it.reduce((a,p)=>a+p.l,0)+K*(it.length-1);
+const srt=ps.slice().sort((a,b)=>b.l-a.l);
+if(srt[0].l>mx*96)return null;
+if(need(srt)<=mx*96){let f=Math.max(mn,Math.ceil(need(srt)/96));while(f<mx&&ns.includes(f))f++;return {tot:f,bins:[{it:srt,s:f}]}}
+let best=null;
+const run=pick=>{
+const M=new Map();ps.forEach(p=>{if(!M.has(p.l))M.set(p.l,[]);M.get(p.l).push(p)});
+const gs=[];let left=ps.length;
+while(left>0){const c=pick(M);if(!c)return;const g=c.tk.map(l=>M.get(l).pop()).sort((x,y)=>y.l-x.l);left-=g.length;gs.push(g)}
+const bins=gs.map(it=>({it,s:std.find(x=>x*96>=need(it))}));
+let bi=-1,sv=0;bins.forEach((b,i)=>{let f=Math.max(mn,Math.ceil(need(b.it)/96));while(f<mx&&ns.includes(f))f++;if(b.s-f>sv){sv=b.s-f;bi=i}});
+if(bi>=0)bins[bi].s-=sv;
+const tot=bins.reduce((a,b)=>a+b.s,0);
+if(!best||tot<best.tot||(tot==best.tot&&bins.length<best.bins.length))best={tot,bins}};
+std.forEach(C=>run(M=>{const f=fillPlan(M,C*96+K,K);return f.tk.length?f:null}));
+run(M=>{let b=null;std.forEach(C=>{const f=fillPlan(M,C*96+K,K);if(!f.tk.length)return;const w=C*96+K-f.sum;if(!b||w<b.w||(w==b.w&&C>b.C))b={f,w,C}});return b&&b.f});
+return best}
+function grp(bins){const o=[],m={};bins.slice().sort((a,b)=>b.s-a.s||b.it.length-a.it.length).forEach(b=>{const k=b.s+'|'+b.it.map(p=>p.l).sort((x,y)=>y-x).join(',');if(m[k])m[k].n++;else{m[k]={b,n:1};o.push(m[k])}});let a=1;o.forEach(g=>{g.a=a;a+=g.n});return o}
+function buy(it,K,mn,ns,mx){let f=Math.max(mn||1,Math.ceil((it.reduce((a,p)=>a+p.l,0)+K*(it.length-1))/96));while(ns&&ns.includes(f)&&f<mx)f++;return f}
+function pack(ps,maxFt,K,std,mn,ns){
+let best=null;
+const lo=Math.ceil(Math.max(...ps.map(p=>p.l))/96);
+if(!(lo<=maxFt))return null;
+const add=gs=>{const bins=gs.map(it=>({it,s:buy(it,K,mn,ns,maxFt)}));const tot=bins.reduce((a,b)=>a+b.s,0),odd=bins.filter(b=>!std.includes(b.s)).length;
+if(!best||tot<best.tot||(tot==best.tot&&(odd<best.odd||(odd==best.odd&&bins.length<best.bins.length))))best={tot,odd,bins}};
+for(let C=lo;C<=maxFt;C++){
+const cap=C*96+K;
+const bf=[];
+for(const p of ps.slice().sort((a,b)=>b.l-a.l)){
+let b=null;for(const x of bf)if(x.u+p.l+K<=cap&&(!b||x.u>b.u))b=x;
+if(!b){b={u:0,it:[]};bf.push(b)}
+b.it.push(p);b.u+=p.l+K}
+add(bf.map(b=>b.it));
+const M=new Map();ps.forEach(p=>{if(!M.has(p.l))M.set(p.l,[]);M.get(p.l).push(p)});
+const dp=[],r=new Int32Array(cap+1),u=new Int32Array(cap+1);let left=ps.length;
+while(left>0){
+const ty=[...M.entries()].filter(e=>e[1].length);
+r.fill(-1);r[0]=-2;
+ty.forEach(([l,a],i)=>{const w=l+K;u.fill(0);for(let s=w;s<=cap;s++)if(r[s]===-1&&r[s-w]!==-1&&u[s-w]<a.length){r[s]=i;u[s]=u[s-w]+1}});
+let s=cap;while(r[s]===-1)s--;
+const g=[];
+while(s>0){const [l,a]=ty[r[s]];g.push(a.pop());s-=l+K}
+g.sort((x,y)=>y.l-x.l);left-=g.length;dp.push(g)}
+add(dp)}
+return best}
+function calc(){
+try{localStorage.setItem('mao4_cur',JSON.stringify(S))}catch(e){}
+approx=false;const pcs={},bad=[];let wc=0;
+const K=Math.max(0,Math.round(S.kf||0)),n1=stocks(S.s1),n2=stocks(S.s2);
+S.rows.forEach((r,n)=>{
+const t=TY[r.t],W=P(r.w),H=P(r.h),q=Math.floor(r.q);
+if(isNaN(W)||isNaN(H)||!(q>0)){if(r.w||r.h)bad.push(`Window ${n+1}: size ya qty theek nahi (soot 0-7)`);return}
+const add=(c,l,k)=>{if(l<=0){bad.push(`Window ${n+1}: ${c} ki lambai zero ya manfi aa rahi hai`);return}for(let i=0;i<k*q;i++)(pcs[c]=pcs[c]||[]).push({l,w:n+1})};
+wc+=q;
+t.ch.forEach(([c,b,k])=>add(c,(b==='W'?W:H)+t.a,k));
+t.g.forEach(([c,b,k])=>add(c,b==='H'?H-t.gh:half(W-t.gw),k));
+if(t.j&&r.j){add('D29',H-t.jh,2);add('D29',half(W),2)}
+});
+let h=bad.length?`<div class="card warn">⚠️ ${bad.map(esc).join('<br>')}</div>`:'';
+const codes=Object.keys(pcs);
+if(!codes.length){$('#out').innerHTML=h+'<div class="card mu">Window ka size likhein, hisab yahan aa jayega.</div>';return}
+let tb=0,tf=0,sum='',det='',slip='';
+codes.forEach(c=>{
+const ps=pcs[c],st=COL.includes(c)?n2:n1,tot=ps.reduce((a,p)=>a+p.l,0),req=Math.ceil(tot/96);
+const ns=(COL.includes(c)?S.ns2:S.ns1).split(',').map(x=>parseInt(x)).filter(x=>x>0);
+const r=S.mode==='any'?pack(ps,Math.max(...st)/96,K,st.map(x=>x/96),S.mn||2,ns):(st.length?pack2(ps,st.map(x=>x/96),K,ns,S.mn||2):null);
+if(!r){sum+=`<tr><td><b>${c}</b></td><td>${ps.length}</td><td>${req} ft</td><td class="warn">Koi piece bar se lamba hai</td></tr>`;return}
+const cnt={};r.bins.forEach(b=>cnt[b.s]=(cnt[b.s]||0)+1);
+const plan=Object.keys(cnt).sort((a,b)=>b-a).map(k=>`${cnt[k]} × ${k} ft`).join(' + ');
+tb+=r.bins.length;tf+=r.tot;slip+=`<tr><td><b>${c}</b></td><td style="font-size:17px">${plan}</td></tr>`;
+sum+=`<tr><td><b>${c}</b></td><td>${ps.length}</td><td>${req} ft</td><td>${plan}</td><td><b>${r.tot} ft</b></td></tr>`;
+det+=`<div class="card"><h2>Section ${c}</h2><p>Required material: <b>${req} feet</b> &nbsp;·&nbsp; Purchase: <b>${plan}</b> (kul ${r.tot} ft) &nbsp;·&nbsp; Bacha/zaya: <b>${fm(r.tot*96-tot)}</b></p><div class="bars">`+
+grp(r.bins).map((g,i)=>{const b=g.b,left=b.s*96-b.it.reduce((a,p)=>a+p.l,0)-K*(b.it.length-1),src=st.find(x=>x>=b.s*96);return `<div class="bar"><h4>Stock Bar ${g.a}${g.n>1?'–'+(g.a+g.n-1):''} — ${b.s} Feet${g.n>1?` <span class="mu">(${g.n} bar ek jaise)</span>`:''}${src&&src!==b.s*96?` <span class="mu">(${src/96} ft bar se)</span>`:''}</h4>`+b.it.map((p,k)=>`<div>Piece ${k+1}: ${fm(p.l)} ${g.n>1?'':'<span class="mu">(W'+p.w+')</span>'}</div>`).join('')+`<div class="mu">Bacha: ${fm(left)}</div></div>`}).join('')+'</div></div>';
+});
+h=`<div class="st"><div><b>${wc}</b><span>Kul windows</span></div><div><b>${codes.length}</b><span>Sections</span></div><div><b>${tb}</b><span>Kul bars</span></div><div><b>${tf} ft</b><span>Kul purchase (feet)</span></div></div>`+h;
+h+=`<div class="card"><h2>🛒 Purchase Slip (dukandar ke liye)</h2><div class="wrap"><table><tbody>${slip}</tbody></table></div><p class="big"><b>Kul: ${tf} feet</b></p></div>`;
+h+=`<div class="card"><h2>Material Report${S.pn?' — '+esc(S.pn):''}${S.cn?' ('+esc(S.cn)+')':''}</h2>
+<div class="wrap"><table><thead><tr><th>Section</th><th>Pieces</th><th>Required material</th><th>Purchase plan (poore feet)</th><th>Kul purchase</th></tr></thead><tbody>${sum}</tbody></table></div>
+<p class="mu">Required material = kul cutting lambai, upar poore feet tak. Company rule: saari windows ke pieces mila kar standard bars (14/16/18, color chokat 15/17/19) ka mix banta hai, aur sirf ek akela poore-feet ka tukra (kam se kam 2 ft, 17 ft nahi) allowed hai, ta ke kul purchase kam se kam ho. Saw blade loss: ${K} soot per cut.</p>
+${approx?`<p class="warn">* Kuch pieces mein aadha soot aaya, setting ke mutabiq ${S.rd==='up'?'upar':'neeche'} round kiya gaya.</p>`:''}
+<p class="mu np">PDF ke liye page ke menu mein Export → PDF use karein.</p></div>`+det;
+$('#out').innerHTML=h;
+}
+function lst(){try{return JSON.parse(localStorage.getItem('mao_list'))||{}}catch(e){return{}}}
+function rL(){const l=lst();$('#sp').innerHTML=Object.keys(l).map(k=>`<option>${esc(k)}</option>`).join('')||'<option value="">(koi nahi)</option>'}
+function saveP(){const n=(S.pn||'').trim();if(!n){$('#pn').focus();return}const l=lst();l[n]=S;try{localStorage.setItem('mao_list',JSON.stringify(l))}catch(e){}rL();$('#sp').value=n}
+function loadP(){const k=$('#sp').value,l=lst();if(l[k]){S=Object.assign({mode:'std',mn:2,ns1:'17',ns2:'16,18'},l[k]);init()}}
+function delP(){const k=$('#sp').value,l=lst();delete l[k];try{localStorage.setItem('mao_list',JSON.stringify(l))}catch(e){}rL()}
+function init(){$('#pn').value=S.pn;$('#cn').value=S.cn;$('#kf').value=S.kf;$('#rd').value=S.rd;$('#s1').value=S.s1;$('#s2').value=S.s2;$('#md').value=S.mode;$('#mn').value=S.mn;$('#n1').value=S.ns1;$('#n2').value=S.ns2;rR();calc()}
+try{const c=JSON.parse(localStorage.getItem('mao4_cur'));if(c&&c.rows&&c.rows.every(r=>TY[r.t]))S=Object.assign(S,c)}catch(e){}
+rL();init();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+</script>
+</body>
+</html>
