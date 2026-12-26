@@ -33,7 +33,8 @@ input.n{width:84px}input.t{width:150px}button{cursor:pointer}button.p{background
 .warn{color:var(--wa);font-weight:600}.mu{color:var(--mu);font-size:13px}.ok{color:var(--ok);font-weight:600}
 .bars{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
 .bar{border:1px solid var(--bd);border-radius:8px;padding:8px;background:var(--bg)}.bar h4{margin:0 0 4px;font-size:14px}.bar div{font-size:13px}
-@media print{button,details,.np,input.t{display:none}body{background:#fff}}
+@media print{:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--card:#fff;--tx:#000;--mu:#333;--bd:#999;--hd:#eee;--ac:#000;--wa:#900;--ok:#060;color-scheme:light}
+button,details,.np,input.t{display:none}body{background:#fff;color:#000}header{background:#fff;color:#000;border:1px solid #000}.card,.st div{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -181,7 +182,7 @@ h+=`<div class="card"><h2>Material Report${S.pn?' — '+esc(S.pn):''}${S.cn?' ('
 <div class="wrap"><table><thead><tr><th>Section</th><th>Pieces</th><th>Required material</th><th>Purchase plan (poore feet)</th><th>Kul purchase</th></tr></thead><tbody>${sum}</tbody></table></div>
 <p class="mu">Required material = kul cutting lambai, upar poore feet tak. Company rule: saari windows ke pieces mila kar standard bars (14/16/18, color chokat 15/17/19) ka mix banta hai, aur sirf ek akela poore-feet ka tukra (kam se kam 2 ft, 17 ft nahi) allowed hai, ta ke kul purchase kam se kam ho. Saw blade loss: ${K} soot per cut.</p>
 ${approx?`<p class="warn">* Kuch pieces mein aadha soot aaya, setting ke mutabiq ${S.rd==='up'?'upar':'neeche'} round kiya gaya.</p>`:''}
-<p class="mu np">PDF ke liye page ke menu mein Export → PDF use karein.</p></div>`+det;
+<p class="np"><button class="p" onclick="window.print()">📄 PDF / Print</button> <span class="mu">Print screen mein "Save as PDF" chunein.</span></p></div>`+det;
 $('#out').innerHTML=h;
 }
 function lst(){try{return JSON.parse(localStorage.getItem('mao_list'))||{}}catch(e){return{}}}
